@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DesignExplorationRouteImport } from './routes/design-exploration'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as EngineeringHandoffRouteImport } from './routes/engineering-handoff'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignExplorationRoute = DesignExplorationRouteImport.update({
+  id: '/design-exploration',
+  path: '/design-exploration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
@@ -22,31 +29,50 @@ const DesignSystemRoute = DesignSystemRouteImport.update({
   path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngineeringHandoffRoute = EngineeringHandoffRouteImport.update({
+  id: '/engineering-handoff',
+  path: '/engineering-handoff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/design-exploration': typeof DesignExplorationRoute
   '/design-system': typeof DesignSystemRoute
+  '/engineering-handoff': typeof EngineeringHandoffRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/design-exploration': typeof DesignExplorationRoute
   '/design-system': typeof DesignSystemRoute
+  '/engineering-handoff': typeof EngineeringHandoffRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/design-exploration': typeof DesignExplorationRoute
   '/design-system': typeof DesignSystemRoute
+  '/engineering-handoff': typeof EngineeringHandoffRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/design-system'
+  fullPaths:
+    '/' | '/design-exploration' | '/design-system' | '/engineering-handoff'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/design-system'
-  id: '__root__' | '/' | '/design-system'
+  to: '/' | '/design-exploration' | '/design-system' | '/engineering-handoff'
+  id:
+    | '__root__'
+    | '/'
+    | '/design-exploration'
+    | '/design-system'
+    | '/engineering-handoff'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DesignExplorationRoute: typeof DesignExplorationRoute
   DesignSystemRoute: typeof DesignSystemRoute
+  EngineeringHandoffRoute: typeof EngineeringHandoffRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +84,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-exploration': {
+      id: '/design-exploration'
+      path: '/design-exploration'
+      fullPath: '/design-exploration'
+      preLoaderRoute: typeof DesignExplorationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-system': {
       id: '/design-system'
       path: '/design-system'
@@ -65,12 +98,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/engineering-handoff': {
+      id: '/engineering-handoff'
+      path: '/engineering-handoff'
+      fullPath: '/engineering-handoff'
+      preLoaderRoute: typeof EngineeringHandoffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DesignExplorationRoute: DesignExplorationRoute,
   DesignSystemRoute: DesignSystemRoute,
+  EngineeringHandoffRoute: EngineeringHandoffRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Boxes, FolderOpen, MessageSquareText, Palette, PanelsTopLeft, PencilRuler } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { STORAGE_KEYS, VARIATION_DETAILS, type VariationId } from "@/lib/playground-data";
+import { DESIGN_TOKENS, INITIAL_COMMENTS, STORAGE_KEYS, VARIATION_DETAILS, type VariationId } from "@/lib/playground-data";
 import { usePersistentState } from "@/hooks/use-persistent-state";
 
 export const Route = createFileRoute("/")({
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 
 function OverviewPage() {
   const [approved] = usePersistentState<VariationId>(STORAGE_KEYS.approved, "A");
-  const [comments] = usePersistentState(STORAGE_KEYS.comments, []);
+  const [comments] = usePersistentState(STORAGE_KEYS.comments, INITIAL_COMMENTS);
   const stats = [
     { label: "Total design projects", value: "14", note: "+2 this quarter", icon: FolderOpen },
     { label: "Components in design system", value: "24", note: "100% WCAG AA", icon: Boxes },
@@ -29,7 +29,7 @@ function OverviewPage() {
     { label: "Approved designs", value: "10", note: `Var ${approved} signed off`, icon: BadgeCheck },
   ];
   const modules = [
-    { title: "Design System", description: "Explore Paryatech’s foundational tokens, interactive component states, and copyable HEX values.", detail: "16 color tokens · 7 type levels · 6 components", link: "/design-system" as const, label: "Open Design System", icon: Palette },
+    { title: "Design System", description: "Explore Paryatech’s foundational tokens, interactive component states, and copyable HEX values.", detail: `${DESIGN_TOKENS.length} color tokens · 3 type levels · 6 components`, link: "/design-system" as const, label: "Open Design System", icon: Palette },
     { title: "Design Exploration & Iteration", description: "Compare table-first, card-first, and split-view layouts, gather team feedback, and approve a direction.", detail: "3 Supplier Management variations", link: "/design-exploration" as const, label: "Review Variations", icon: PanelsTopLeft },
     { title: "Engineering Handoff", description: "Inspect finalized specs, token mappings, loading/error/empty states, and implementation notes.", detail: `Synced to Variation ${approved}`, link: "/engineering-handoff" as const, label: "View Handoff Spec", icon: PencilRuler },
   ];

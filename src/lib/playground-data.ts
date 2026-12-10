@@ -28,6 +28,7 @@ export const STORAGE_KEYS = {
   selected: "paryatech-playground-selected-variation",
   approved: "paryatech-playground-approved-variation",
   comments: "paryatech-playground-feedback",
+  handoff: "paryatech-playground-handoff-checks",
 } as const;
 
 export const SAMPLE_SUPPLIERS: Supplier[] = [
