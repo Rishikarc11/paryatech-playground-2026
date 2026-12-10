@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Workspace structure
+- Keep shared navigation and the top bar in `src/components/app-shell.tsx`, wrapping route content from the root so all workspace pages remain consistent.
